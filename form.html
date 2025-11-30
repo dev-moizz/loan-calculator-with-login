@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <main>
+        <section class="h-screen w-full flex justify-center items-center bg-cover bg-[url('https://4kwallpapers.com/images/wallpapers/windows-11-stock-purple-abstract-black-background-amoled-3840x2400-9056.jpg')]">
+            <form action="#" class="bg-transparent backdrop-blur-2xl h-120 w-120 rounded-md border-1 border-gray-400">
+            <div class="h-120 w-120 flex flex-col">
+                <div class="h-[30%] w-ful flex justify-center items-center">
+                    <h1 class="text-white text-4xl font-light">Login</h1>
+                </div>
+                <div class="h-[50%] w-full flex flex-col justify-start items-center">
+                    <div class="w-full pl-20">
+                    <label class="text-white">Username:</label>
+                    </div>
+                    <input placeholder="Enter username" type="text" name="" id="username" class="bg-white border-1 border-gray-400 rounded-full pl-5 pr-40 py-0.5">
+
+                    <div class="w-full pl-20">
+                        <label class="text-white">Email:</label>
+                    </div>
+                    <input placeholder="Enter Email" type="text" name="" id="email" class="bg-white border-1 border-gray-400 rounded-full pl-5 pr-40 py-0.5">
+
+                    <div class="w-full pl-20">
+                        <label class="text-white">Password:</label>
+                    </div>
+                    <input placeholder="Enter password" type="password" name="" id="password" class="bg-white border-1 border-gray-400 rounded-full pl-5 pr-40 py-0.5">
+
+                    <div class="w-full pl-20">
+                    <label class="text-white">Confirm password:</label>
+                    </div>
+                    <input placeholder="Confirm password" type="password" name="" id="confirm_password" class="bg-white border-1 border-gray-400 rounded-full pl-5 pr-40 py-0.5">
+                    <button id="submit" class="hover:bg-purple-300 bg-purple-500 mt-5 px-40 py-2 rounded-full">Login</button>
+                    <h6 id="errorshower" class="text-red-500"></h6>   
+                </div> 
+            </div>
+        </form>
+    </section>
+    </main>
+    <script>
+        document.querySelector('form').addEventListener('submit',()=>{
+
+            const username = document.querySelector('#username').value.trim()
+            const username_styles = document.querySelector('#username')
+            const email = document.querySelector('#email').value.trim()
+            const email_styles = document.querySelector('#email')
+            const pass = document.querySelector('#password').value.trim()
+            const pass_styles = document.querySelector('#password')
+            const confirm_pass = document.querySelector('#confirm_password').value.trim()
+            const confirm_pass_styles = document.querySelector('#confirm_password')
+            const errorshower = document.querySelector('#errorshower');
+
+            if(username.length < 5){
+                console.log('error1');
+                username_styles.classList.add('border-3','border-red-500','bg-red-300')
+                errorshower.innerHTML = 'enter correct username';
+                return;
+            }
+
+            if(!email.includes('@') || !email.includes('.') || email === ''){
+                console.log('error2');
+                email_styles.classList.add('border-3','border-red-500','bg-red-300')
+                errorshower.innerHTML = 'enter correct email';
+                return;
+            }
+
+            if(pass.length < 0 || pass !== '123456789'){
+                console.log('error3');
+                pass_styles.classList.add('border-3','border-red-500','bg-red-300')
+                errorshower.innerHTML = 'enter correct password';
+                return;
+            }
+
+            if(confirm_pass !== pass){
+                console.log('error4');
+                confirm_pass_styles.classList.add('border-3','border-red-500','bg-red-300')
+                errorshower.innerHTML = 'confirmation password in incorrect';
+                return;
+            }
+            console.log('login successfull')
+            // window.location.href = "../Loan cal/loan.html";
+            // location.replace("../Loan cal/loan.html")
+            window.open("../Loan cal/loan.html");
+        })        
+
+        
+    </script>
+</body>
+</html>
